@@ -6,6 +6,11 @@
 
 [Русский](README.ru.md) · [Agent guide](AGENTS.md)
 
+> [!WARNING]
+> **Sota may revoke your subscription key.** Sota Gateway is a third-party client. A MikroTik user reported that Sota reset their key and disconnected all devices for using a third-party client. Sota warned that a repeat violation could lead to account restrictions.
+>
+> This risk also applies to OpenWrt and Entware. If you receive a similar notice, use the replacement key only in the official Sota Connect app. [Sota Terms of Service](https://sotavpn.com/en/terms-of-service)
+
 Sota Gateway runs Sota Connect on ARM64 routers. Choose the installation for your router.
 
 - **OpenWrt** ships gateway packages and a LuCI interface. [Install on OpenWrt](#install-on-openwrt)
@@ -28,7 +33,7 @@ Set **Server ID** to `auto` to choose a recommended server by latency, or enter 
 
 **Experimental support for Keenetic and Netcraze.** The `sota-entware` package targets routers with the `aarch64-3.10` Entware architecture. For example, the Keenetic Hopper **KN-3811** and Netcraze Hopper **NC-3811** both use ARM64 Entware. [Keenetic setup guide](https://support.keenetic.com/hopper/kn-3811/en/20980-installing-the-entware-repository-on-a-usb-drive.html) · [Netcraze setup guide](https://support.netcraze.ru/hopper/nc-3811/en/20980-installing-the-entware-repository-on-a-usb-drive.html)
 
-1. **Install the package.** Download the IPK from GitHub Releases, copy it to the router's `/tmp` directory and run the following in the Entware shell. [Download the Keenetic and Netcraze IPK](https://github.com/s3xys4s/sotavpn-router/releases/download/v0.4.0/sota-entware_0.4.0-1_aarch64-3.10.ipk)
+1. **Install the package.** Download the IPK from GitHub Releases, copy it to the router's `/tmp` directory and run the following in the Entware shell. [Download the Keenetic and Netcraze IPK](https://github.com/s3xys4s/sotavpn-router/releases/download/v0.4.1/sota-entware_0.4.1-1_aarch64-3.10.ipk)
 
    ```sh
    opkg update
@@ -163,8 +168,8 @@ For an already prepared AArch64 SDK, pass its absolute path to `tools/build_open
 Push a Git tag on the commit you want to release, from any branch. The example below tags the current commit.
 
 ```sh
-git tag v0.4.0
-git push origin v0.4.0
+git tag v0.4.1
+git push origin v0.4.1
 ```
 
 GitHub Actions runs the Go tests, builds both OpenWrt targets and publishes the IPKs, signed APKs, public key, two OpenWrt install ZIPs and `SHA256SUMS` on the tag's GitHub Release. Package versions come from the two OpenWrt Makefiles. Bump the relevant `PKG_RELEASE` when shipping changed package contents so the router can recognize an upgrade.

@@ -6,6 +6,11 @@
 
 [English](README.md) · [Инструкции для ИИ-агентов](AGENTS.md)
 
+> [!WARNING]
+> **Sota может отозвать ключ подписки.** Sota Gateway — сторонний клиент. Пользователь MikroTik сообщил, что Sota сбросила его ключ и отключила все устройства за использование стороннего клиента. Сервис предупредил, что при повторном нарушении может ограничить доступ к аккаунту.
+>
+> Учитывайте этот риск и на OpenWrt, и на Entware. Если вы получили такое уведомление, вводите новый ключ только в официальном приложении Sota Connect. [Правила Sota](https://sotavpn.com/ru/terms-of-service)
+
 Sota Gateway подключает ARM64-роутеры к Sota Connect. Выберите способ установки для своего роутера.
 
 - **OpenWrt** — пакеты шлюза и интерфейс LuCI. [Установка на OpenWrt](#установка-на-openwrt)
@@ -28,7 +33,7 @@ Sota Gateway — **проект, сгенерированный ИИ** с пом
 
 **Экспериментальная поддержка Keenetic и Netcraze.** Пакет `sota-entware` предназначен для роутеров с Entware архитектуры `aarch64-3.10`. Например, Keenetic Hopper **KN-3811** и Netcraze Hopper **NC-3811** используют ARM64 Entware. [Инструкция для Keenetic](https://support.keenetic.com/hopper/kn-3811/en/20980-installing-the-entware-repository-on-a-usb-drive.html) · [Инструкция для Netcraze](https://support.netcraze.ru/hopper/nc-3811/ru/20980-installing-the-entware-repository-on-a-usb-drive.html)
 
-1. **Установите пакет.** Скачайте IPK из GitHub Releases, скопируйте его в `/tmp` роутера и выполните команды ниже в оболочке Entware. [Скачать IPK для Keenetic и Netcraze](https://github.com/s3xys4s/sotavpn-router/releases/download/v0.4.0/sota-entware_0.4.0-1_aarch64-3.10.ipk)
+1. **Установите пакет.** Скачайте IPK из GitHub Releases, скопируйте его в `/tmp` роутера и выполните команды ниже в оболочке Entware. [Скачать IPK для Keenetic и Netcraze](https://github.com/s3xys4s/sotavpn-router/releases/download/v0.4.1/sota-entware_0.4.1-1_aarch64-3.10.ipk)
 
    ```sh
    opkg update
@@ -163,8 +168,8 @@ Workflow **Router builds** параллельно собирает пакеты 
 Поставьте Git-тег на коммит, который хотите выпустить, в любой ветке. Команды ниже помечают текущий коммит.
 
 ```sh
-git tag v0.4.0
-git push origin v0.4.0
+git tag v0.4.1
+git push origin v0.4.1
 ```
 
 GitHub Actions запускает Go-тесты, собирает пакеты для обеих версий OpenWrt и прикладывает к релизу IPK, подписанные APK, открытый ключ, два установочных ZIP для OpenWrt и `SHA256SUMS`. Версии пакетов берутся из двух Makefile в `openwrt/`. При изменении содержимого пакета увеличьте его `PKG_RELEASE`, чтобы роутер распознал обновление.

@@ -1,5 +1,8 @@
 # Sota Gateway для OpenWrt
 
+> [!WARNING]
+> **Риск отзыва ключа.** Sota может отключить все устройства за использование стороннего клиента, а при повторном нарушении ограничить доступ к аккаунту. Если Sota сбросила ключ по этой причине, вводите новый ключ только в официальном приложении Sota Connect. [Подробнее](../README.ru.md)
+
 Прототип испытан на OpenWrt 25.12.6, цель `armsr/armv8`, архитектура пакета `aarch64_generic`. На стенде один гость KVM служит маршрутизатором, второй получает от него адрес, маршрут и DNS через DHCP. Из сети 192.168.1.0/24 доступны [LuCI](http://192.168.1.88:8081/cgi-bin/luci/admin/services/sota/status) и [основная панель](http://192.168.1.88:8080/). По умолчанию обе управляют одним гостевым маршрутизатором. Переключатель в основной панели также открывает прежний Linux-стенд. На стенде используется штатный вход LuCI с именем `root` и пустым паролем. [Запуск виртуальных машин](../tools/openwrt_vm.sh)
 
 LuCI использует язык из **System → System → Language and Style**. При выборе **Auto** LuCI учитывает язык браузера. Для русского интерфейса LuCI установите пакет `luci-i18n-base-ru`. В отдельной панели флаги **RU / EN** переключают язык сразу и сохраняют выбор в текущем браузере.
@@ -12,8 +15,8 @@ LuCI использует язык из **System → System → Language and Sty
 
 ```sh
 cp /tmp/sota-lab.pem /etc/apk/keys/sota-lab.pem
-apk verify /tmp/sota-gateway-0.4.0-r1.apk /tmp/luci-app-sota-0.4.0-r1.apk
-apk add /tmp/sota-gateway-0.4.0-r1.apk /tmp/luci-app-sota-0.4.0-r1.apk
+apk verify /tmp/sota-gateway-0.4.1-r1.apk /tmp/luci-app-sota-0.4.1-r1.apk
+apk add /tmp/sota-gateway-0.4.1-r1.apk /tmp/luci-app-sota-0.4.1-r1.apk
 /etc/init.d/sota enable
 /etc/init.d/sota start
 /etc/init.d/firewall reload

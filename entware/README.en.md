@@ -2,6 +2,9 @@
 
 [Русский](README.md)
 
+> [!WARNING]
+> **Risk of key revocation.** Sota may disconnect all devices for using a third-party client and restrict account access for a repeat violation. If Sota resets your key for this reason, use the replacement key only in the official Sota Connect app. [Learn more](../README.md)
+
 `sota-entware` packages the original Sota Connect ARM64 engine for stock router firmware. Its bilingual web panel includes server and protocol selection, latency, HWID, WAN/tunnel IP diagnostics, logs, CIDR and domain rules, file imports, remote lists, exceptions and DoH.
 
 ## Compatibility
@@ -11,11 +14,11 @@ The package targets the `aarch64-3.10` Entware architecture used by the Keenetic
 ## Install
 
 1. Install ARM64 Entware on the router. A USB drive can hold the package and settings. The firmware must provide TUN, IPv4 policy routing, IPv4/IPv6 Netfilter, ipset, MARK and REDIRECT. Use software forwarding during initial testing and verify egress from both wired and Wi-Fi clients.
-2. Download the IPK from GitHub Releases, copy it to the router's `/tmp` directory and run the following in the Entware shell. [Download sota-entware_0.4.0-1_aarch64-3.10.ipk](https://github.com/s3xys4s/sotavpn-router/releases/download/v0.4.0/sota-entware_0.4.0-1_aarch64-3.10.ipk)
+2. Download the IPK from GitHub Releases, copy it to the router's `/tmp` directory and run the following in the Entware shell. [Download sota-entware_0.4.1-1_aarch64-3.10.ipk](https://github.com/s3xys4s/sotavpn-router/releases/download/v0.4.1/sota-entware_0.4.1-1_aarch64-3.10.ipk)
 
 ```sh
 opkg update
-opkg install /tmp/sota-entware_0.4.0-1_aarch64-3.10.ipk
+opkg install /tmp/sota-entware_0.4.1-1_aarch64-3.10.ipk
 ```
 
 3. Open `http://<router-LAN-IP>:8088/`. The default binds to the IPv4 address of `br0`. To override it, write a local IPv4 address and port to `/opt/etc/sota/listen` and restart the service. Bind to a trusted management network. Anyone with access to the panel can manage the VPN.

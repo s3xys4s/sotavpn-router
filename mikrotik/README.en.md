@@ -2,6 +2,9 @@
 
 [Русский](README.md)
 
+> [!WARNING]
+> **Risk of key revocation.** Sota may disconnect all devices for using a third-party client and restrict account access for a repeat violation. If Sota resets your key for this reason, use the replacement key only in the official Sota Connect app. [Learn more](../README.md)
+
 The SDK builds an OCI image containing an env-configured Go supervisor. A local RouterOS CHR 7.24.6 VM routes one IPv4 LAN client through the container. QEMU user networking provides WAN. A separate bridge and a Linux network namespace provide the client LAN. This runs alongside the OpenWrt lab.
 
 ## Install with WinBox

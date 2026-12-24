@@ -7,7 +7,7 @@ mkdir -p "$dest"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 pkg=sota-entware
-ver=0.4.0-1
+ver=0.4.1-1
 arch=aarch64-3.10
 printf '%s  %s\n' bde34f88ab454f2f8d7ee2c24dba2eff94da4371969d05f5c0b45faf3f824af8 "$engine" | sha256sum -c -
 mkdir -p "$work/data" "$work/control"
